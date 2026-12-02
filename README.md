@@ -2,7 +2,7 @@
 
 - Afabim(試用到270530)(V261201)下載位置
   
-   [Afabim(試用到270530)(V261201).zip](https://drive.google.com/file/d/1NNdrFlHApxRjQlVX4Rfo6eIZrxWcvHbI/view?usp=sharing)
+   [Afabim(試用到270530)(V261201).zip](https://drive.google.com/file/d/1ocIOR3QvYY_YQ-Sxxpbly02Rbo4untZk/view?usp=sharing)
 ---
 - Afabim 官方信箱
   
