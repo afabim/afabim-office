@@ -1,6 +1,6 @@
 ## 下載程式介紹
 
-- Afabim(試用到270530)(V261201)
+- Afabim(試用到270530)(V261201)下載位置
   
    [Afabim(試用到270530)(V261201).zip](https://drive.google.com/file/d/1NNdrFlHApxRjQlVX4Rfo6eIZrxWcvHbI/view?usp=sharing)
 ---
