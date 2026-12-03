@@ -1,6 +1,9 @@
 ## 下載程式介紹
 
-
+- Afabim(試用到270530)(V261201)下載位置
+  
+   [Afabim(試用到270530)(V261201).zip](https://drive.google.com/file/d/1Le89EbdjAG3vZ_uiVTACcMP1jrcg_qaV/view?usp=drive_link)
+---
 - Afabim 官方信箱
   
     revit.afabim@gmail.com
