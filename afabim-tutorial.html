@@ -214,6 +214,171 @@
     cursor:default;
     pointer-events:none;
   }
+  /* ---------- 卡片圖片 / 幻燈片 ---------- */
+  .card.has-media{padding:0;overflow:hidden;gap:0;}
+  .card.has-media .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .card .num{
+    background:var(--ink);color:#fff;
+    font-size:12px;font-weight:700;
+    padding:3px 8px;border-radius:6px;
+    font-family:"Inter",sans-serif;
+  }
+  .media{
+    position:relative;
+    aspect-ratio:4/3;
+    background:#eef1f7;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    user-select:none;
+  }
+  .media .track{
+    display:flex;height:100%;
+    transition:transform .45s cubic-bezier(.4,0,.2,1);
+  }
+  .media .slide{
+    flex:0 0 100%;height:100%;
+    display:flex;align-items:center;justify-content:center;
+    cursor:zoom-in;
+  }
+  .media img{
+    width:100%;height:100%;
+    object-fit:contain;
+    display:block;
+    background:#fff;
+  }
+  .media .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:50%;
+    border:none;cursor:pointer;
+    background:rgba(255,255,255,0.92);
+    color:var(--ink);
+    box-shadow:0 4px 12px rgba(16,23,58,0.18);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .15s;
+  }
+  .media .nav.prev{left:10px;}
+  .media .nav.next{right:10px;}
+  .media:hover .nav{opacity:1;}
+  .media .dots{
+    position:absolute;left:0;right:0;bottom:8px;
+    display:flex;justify-content:center;gap:6px;
+  }
+  .media .dots span{
+    width:7px;height:7px;border-radius:50%;
+    background:rgba(28,35,51,0.25);cursor:pointer;
+    transition:all .2s;
+  }
+  .media .dots span.on{background:var(--accent);width:18px;border-radius:4px;}
+  .media .counter{
+    position:absolute;top:10px;right:10px;
+    background:rgba(16,23,58,0.72);color:#fff;
+    font-size:11.5px;font-weight:600;
+    padding:3px 9px;border-radius:999px;
+    font-family:"Inter",sans-serif;
+  }
+  .media .file{
+    position:absolute;top:10px;left:10px;
+    background:rgba(16,23,58,0.72);color:#fff;
+    font-size:11.5px;font-weight:600;
+    padding:3px 9px;border-radius:6px;
+    max-width:calc(100% - 80px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .media.placeholder{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:repeating-linear-gradient(135deg,#f3f5fa 0 12px,#eef1f7 12px 24px);
+    color:#9aa3b5;cursor:default;
+  }
+  .media.placeholder .big{
+    font-family:"Inter",sans-serif;font-weight:800;font-size:44px;line-height:1;color:#cdd3e0;
+  }
+  .media.placeholder .small{font-size:12.5px;font-weight:600;}
+  .media.loading::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);
+    animation:shimmer 1.2s infinite;
+  }
+  .media .slide.broken img{display:none;}
+  .media .slide.broken::after{content:"圖片載入失敗";color:#9aa3b5;font-size:12.5px;font-weight:600;}
+  @keyframes shimmer{from{transform:translateX(-100%);}to{transform:translateX(100%);}}
+
+  /* 卡片圖片：滑過時顯示「點擊放大」 */
+  .media .zoom-hint{
+    position:absolute;right:10px;bottom:10px;
+    display:flex;align-items:center;gap:5px;
+    background:rgba(16,23,58,0.78);color:#fff;
+    font-size:12px;font-weight:600;
+    padding:5px 10px;border-radius:999px;
+    opacity:0;transform:translateY(4px);
+    transition:all .15s;pointer-events:none;
+  }
+  .media:hover .zoom-hint{opacity:1;transform:none;}
+  .media .dots ~ .zoom-hint{bottom:24px;}
+  @media (hover:none){ .media .zoom-hint{opacity:1;transform:none;} }
+
+  /* ---------- 燈箱（可縮放、拖曳） ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(10,14,30,0.94);
+    display:none;
+  }
+  .lightbox.open{display:block;}
+  .lb-stage{
+    position:absolute;inset:60px 70px 64px;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    touch-action:none;
+    cursor:zoom-in;
+  }
+  .lb-stage.zoomed{cursor:grab;}
+  .lb-stage.dragging{cursor:grabbing;}
+  .lb-stage img{
+    max-width:100%;max-height:100%;
+    object-fit:contain;border-radius:6px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    background:#fff;
+    transform-origin:center center;
+    transition:transform .18s ease-out;
+    user-select:none;-webkit-user-drag:none;
+  }
+  .lb-stage.dragging img,.lb-stage.pinching img{transition:none;}
+  .lightbox .lb-btn{
+    position:absolute;z-index:2;
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(255,255,255,0.25);
+    background:rgba(255,255,255,0.1);color:#fff;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .lightbox .lb-btn:hover{background:rgba(255,255,255,0.22);}
+  .lightbox .lb-close{top:10px;right:14px;}
+  .lightbox .lb-prev{left:14px;top:50%;transform:translateY(-50%);}
+  .lightbox .lb-next{right:14px;top:50%;transform:translateY(-50%);}
+  .lb-tools{
+    position:absolute;z-index:2;top:10px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:4px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:999px;padding:4px;
+  }
+  .lb-tools button{
+    width:38px;height:38px;border-radius:50%;
+    border:none;background:transparent;color:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .lb-tools button:hover{background:rgba(255,255,255,0.18);}
+  .lb-tools .pct{
+    color:#fff;font-family:"Inter",sans-serif;font-size:13px;font-weight:600;
+    min-width:52px;text-align:center;
+  }
+  .lightbox .lb-cap{
+    position:absolute;bottom:12px;left:0;right:0;text-align:center;
+    color:rgba(255,255,255,0.85);font-size:14px;font-weight:500;
+    padding:0 16px;
+  }
+  .lightbox .lb-cap small{display:block;color:rgba(255,255,255,0.5);font-size:12px;margin-top:2px;}
+
   .empty{
     text-align:center;
     padding:60px 20px;
@@ -230,7 +395,11 @@
   }
   footer a{color:var(--accent);font-weight:600;}
 
+  @media (hover:none){ .media .nav{opacity:1;} }
   @media (max-width:600px){
+    .lb-stage{inset:60px 8px 70px;}
+    .lightbox .lb-prev,.lightbox .lb-next{top:auto;bottom:12px;transform:none;width:40px;height:40px;}
+    .lightbox .lb-cap{bottom:16px;padding:0 60px;font-size:13px;}
     .hero{padding:40px 16px 64px;}
     .controls-wrap{padding:0 14px;}
     main{padding:28px 14px 60px;}
@@ -274,6 +443,21 @@
     <div>換個關鍵字，或選擇「全部」看看所有分類。</div>
   </div>
 </main>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-tools">
+    <button id="lbOut" title="縮小 (-)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
+    <span class="pct" id="lbPct">100%</span>
+    <button id="lbIn" title="放大 (+)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></button>
+    <button id="lbFit" title="符合畫面 (0)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 9 4 4 9 4"/><polyline points="20 9 20 4 15 4"/><polyline points="4 15 4 20 9 20"/><polyline points="20 15 20 20 15 20"/></svg></button>
+    <button id="lbOrig" title="原圖開新分頁"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><line x1="20" y1="4" x2="11" y2="13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></button>
+  </div>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一張"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一張"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+  <div class="lb-cap"><span id="lbCap"></span><small>滾輪或雙擊放大 · 放大後可拖曳移動 · 手機可雙指縮放</small></div>
+</div>
 
 <footer>
   AFABIM 教學影片中心 · 資料來源 <a href="https://github.com/afabim/afabim-office" target="_blank" rel="noopener">afabim/afabim-office</a>
@@ -345,6 +529,95 @@ const ITEMS = [
 
 const colorOf = cat => (CATEGORIES.find(c => c.key === cat) || {}).color || "#3457d5";
 
+// ---------- 圖片來源：GitHub「Afabim command jpg」資料夾 ----------
+// 規則：檔名開頭的數字 = 功能編號（02-xxx.jpg 對應 2-xxx 的卡片）
+// 同一編號可放多張（例如 06-a.jpg、06-b.jpg），卡片會變成可左右切換的幻燈片
+const REPO   = "afabim/afabim-office";
+const BRANCH = "main";
+const IMG_DIR = "Afabim command jpg";
+const IMG_EXT = /\.(jpe?g|png|webp|gif)$/i;
+
+// 備用清單：GitHub API 讀不到時（例如超過每小時次數上限）才會用到
+const FALLBACK_FILES = [
+  "02-門窗順序編號.jpg",
+  "03-dwg block.jpg",
+  "04-用詞插入 法規網址 常用動作條列.jpg",
+  "05-變顏色或半透明.jpg",
+  "06-一點放大 參考線 背景黑白.jpg",
+  "07-步行距離.jpg",
+  "08-計算機 兩點值.jpg",
+  "09-group block.jpg",
+  "10-3D該樓層 3DBox.jpg",
+  "11-繞牆面積.jpg",
+  "12-一數值sum 數值替換 計算式重算.jpg",
+  "13-數值複製到剪貼簿.jpg",
+  "14-Wall選創.jpg",
+  "15-柱翻模與選創.jpg",
+  "16-用詞插入替換.jpg",
+  "17-Rvt data.jpg",
+  "18-move0,split牆.jpg",
+  "19-Rfa data.jpg",
+  "20-window選創.jpg",
+  "21-一點面積.jpg",
+  "22-自動上梁.jpg",
+  "23-Beam選創.jpg",
+  "24-創建樓板.jpg",
+  "25-開口3m2-copy顏色.jpg",
+  "26-門窗大樣-第二版.jpg",
+  "27-HideUhide 篩選.jpg",
+  "28-排間分戶面積.jpg",
+  "29-牆柱心尺寸線.jpg",
+  "30-樓高設定.jpg",
+  "31-編號插入.jpg",
+  "32-送照樓板面積計算式.jpg",
+  "33-重作房間分隔線.jpg",
+  "34-牆到樑版底.jpg",
+];
+
+const rawUrl = name =>
+  `https://raw.githubusercontent.com/${REPO}/${BRANCH}/` +
+  [IMG_DIR, name].map(encodeURIComponent).join("/");
+
+const numOf = s => { const m = String(s).match(/^\s*0*(\d+)/); return m ? parseInt(m[1],10) : null; };
+
+let IMAGES = {};        // { 編號: [ {name,url}, ... ] }
+let imagesReady = false;
+
+function indexImages(names){
+  const map = {};
+  names.filter(n => IMG_EXT.test(n)).sort((a,b)=>a.localeCompare(b,"zh-Hant",{numeric:true}))
+    .forEach(n=>{
+      const k = numOf(n);
+      if(k === null) return;
+      (map[k] = map[k] || []).push({ name:n.replace(IMG_EXT,""), url:rawUrl(n) });
+    });
+  return map;
+}
+
+async function loadImages(){
+  const CACHE_KEY = "afabim-img-list";
+  let names = null;
+  try{
+    const c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if(c && Date.now() - c.t < 10*60*1000) names = c.names;
+  }catch(e){}
+  if(!names){
+    try{
+      const api = `https://api.github.com/repos/${REPO}/contents/${encodeURIComponent(IMG_DIR)}?ref=${BRANCH}`;
+      const res = await fetch(api, { headers:{ "Accept":"application/vnd.github+json" } });
+      if(!res.ok) throw new Error(res.status);
+      const list = await res.json();
+      names = list.filter(f => f.type === "file").map(f => f.name);
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t:Date.now(), names })); }catch(e){}
+    }catch(e){
+      names = FALLBACK_FILES;
+    }
+  }
+  IMAGES = indexImages(names);
+  imagesReady = true;
+  render();
+}
+
 let activeCat = "全部";
 let query = "";
 
@@ -398,9 +671,12 @@ function render(){
   grid.innerHTML = filtered.map(i=>{
     const color = colorOf(i.cat);
     const hasUrl = !!i.url;
+    const n = numOf(i.name);
+    const imgs = (n !== null && IMAGES[n]) || [];
     return `
       <div class="card${hasUrl?'':' disabled'}">
         <span class="tag" style="background:${color}1a;color:${color}"><span class="swatch"></span>${i.cat}</span>
+        ${mediaHTML(n, imgs, i.name)}
         <h3>${i.name}</h3>
         ${hasUrl
           ? `<a class="btn" href="${i.url}" target="_blank" rel="noopener">
@@ -411,7 +687,234 @@ function render(){
         }
       </div>`;
   }).join("");
+  initSliders();
 }
+
+// ---------- 幻燈片 ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function mediaHTML(n, imgs, label){
+  if(!imagesReady) return `<div class="media placeholder loading"></div>`;
+  if(!imgs.length){
+    return `<div class="media placeholder">
+      <div class="big">${n !== null ? String(n).padStart(2,"0") : "—"}</div>
+      <div class="small">指令圖片準備中</div>
+    </div>`;
+  }
+  const multi = imgs.length > 1;
+  return `<div class="media" data-num="${n}" data-idx="0">
+    <div class="track">
+      ${imgs.map((im,k)=>`<div class="slide" data-k="${k}"><img src="${im.url}" alt="${esc(label)} ${k+1}" loading="lazy" draggable="false"
+          onerror="this.closest('.slide').classList.add('broken')"></div>`).join("")}
+    </div>
+    <div class="file">${esc(imgs[0].name)}</div>
+    ${multi ? `
+      <div class="counter">1 / ${imgs.length}</div>
+      <button class="nav prev" aria-label="上一張"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="nav next" aria-label="下一張"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <div class="dots">${imgs.map((_,k)=>`<span data-k="${k}" class="${k===0?'on':''}"></span>`).join("")}</div>
+    ` : ""}
+    <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>點擊放大</div>
+  </div>`;
+}
+
+let autoTimer = null;
+
+function goTo(media, k){
+  const imgs = IMAGES[media.dataset.num] || [];
+  if(!imgs.length) return;
+  k = (k + imgs.length) % imgs.length;
+  media.dataset.idx = k;
+  media.querySelector(".track").style.transform = `translateX(${-100*k}%)`;
+  const c = media.querySelector(".counter"); if(c) c.textContent = `${k+1} / ${imgs.length}`;
+  const f = media.querySelector(".file");    if(f) f.textContent = imgs[k].name;
+  media.querySelectorAll(".dots span").forEach((d,i)=>d.classList.toggle("on", i===k));
+}
+
+function initSliders(){
+  grid.querySelectorAll(".media[data-num]").forEach(media=>{
+    const cur = () => parseInt(media.dataset.idx,10) || 0;
+    media.querySelector(".prev")?.addEventListener("click", e=>{ e.stopPropagation(); goTo(media, cur()-1); });
+    media.querySelector(".next")?.addEventListener("click", e=>{ e.stopPropagation(); goTo(media, cur()+1); });
+    media.querySelectorAll(".dots span").forEach(d=>d.addEventListener("click", e=>{ e.stopPropagation(); goTo(media, +d.dataset.k); }));
+    media.querySelectorAll(".slide").forEach(s=>s.addEventListener("click", ()=>openLightbox(+media.dataset.num, cur())));
+
+    // 手機左右滑動
+    let x0 = null;
+    media.addEventListener("touchstart", e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+    media.addEventListener("touchend", e=>{
+      if(x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if(Math.abs(dx) > 40) goTo(media, cur() + (dx < 0 ? 1 : -1));
+    });
+    // 滑鼠停在卡片上時暫停自動播放
+    media.addEventListener("mouseenter", ()=>media.dataset.hover = "1");
+    media.addEventListener("mouseleave", ()=>delete media.dataset.hover);
+  });
+
+  // 多張圖的卡片每 4 秒自動切換
+  clearInterval(autoTimer);
+  autoTimer = setInterval(()=>{
+    if(lightbox.classList.contains("open")) return;
+    grid.querySelectorAll(".media[data-num]").forEach(m=>{
+      if(m.dataset.hover) return;
+      if((IMAGES[m.dataset.num] || []).length > 1) goTo(m, (parseInt(m.dataset.idx,10)||0) + 1);
+    });
+  }, 4000);
+}
+
+// ---------- 燈箱（點圖放大，可縮放 / 拖曳） ----------
+const lightbox = document.getElementById("lightbox");
+const lbStage = document.getElementById("lbStage");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+const lbPct = document.getElementById("lbPct");
+let lbNum = null, lbIdx = 0;
+const Z = { s:1, x:0, y:0, min:1, max:6 };
+
+function applyZoom(){
+  // 限制拖曳範圍，不讓圖片被拖出畫面
+  const sw = lbStage.clientWidth, sh = lbStage.clientHeight;
+  const iw = lbImg.offsetWidth * Z.s, ih = lbImg.offsetHeight * Z.s;
+  const mx = Math.max(0, (iw - sw) / 2), my = Math.max(0, (ih - sh) / 2);
+  Z.x = Math.min(mx, Math.max(-mx, Z.x));
+  Z.y = Math.min(my, Math.max(-my, Z.y));
+  lbImg.style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;
+  lbStage.classList.toggle("zoomed", Z.s > 1.01);
+  // 顯示相對於原圖尺寸的比例
+  const nat = lbImg.naturalWidth ? lbImg.offsetWidth / lbImg.naturalWidth : 1;
+  lbPct.textContent = Math.round(Z.s * nat * 100) + "%";
+}
+// 以畫面上某一點為中心縮放（cx, cy 為相對舞台中心的座標）
+function zoomAt(ns, cx = 0, cy = 0){
+  ns = Math.min(Z.max, Math.max(Z.min, ns));
+  const r = ns / Z.s;
+  Z.x = cx - (cx - Z.x) * r;
+  Z.y = cy - (cy - Z.y) * r;
+  Z.s = ns;
+  if(Z.s <= 1.001){ Z.s = 1; Z.x = 0; Z.y = 0; }
+  applyZoom();
+}
+function resetZoom(){ Z.s = 1; Z.x = 0; Z.y = 0; applyZoom(); }
+function stagePoint(clientX, clientY){
+  const r = lbStage.getBoundingClientRect();
+  return [clientX - r.left - r.width/2, clientY - r.top - r.height/2];
+}
+
+function showLb(){
+  const imgs = IMAGES[lbNum] || [];
+  if(!imgs.length) return;
+  lbIdx = (lbIdx + imgs.length) % imgs.length;
+  lbImg.style.transform = "";
+  Z.s = 1; Z.x = 0; Z.y = 0;
+  lbImg.src = imgs[lbIdx].url;
+  lbImg.alt = imgs[lbIdx].name;
+  lbCap.textContent = imgs[lbIdx].name + (imgs.length > 1 ? `　(${lbIdx+1} / ${imgs.length})` : "");
+  const multi = imgs.length > 1;
+  document.getElementById("lbPrev").style.display = multi ? "" : "none";
+  document.getElementById("lbNext").style.display = multi ? "" : "none";
+}
+lbImg.addEventListener("load", applyZoom);
+function openLightbox(num, idx){ lbNum = num; lbIdx = idx; lightbox.classList.add("open"); showLb(); document.body.style.overflow = "hidden"; }
+function closeLightbox(){ lightbox.classList.remove("open"); document.body.style.overflow = ""; }
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", e=>{ e.stopPropagation(); lbIdx--; showLb(); });
+document.getElementById("lbNext").addEventListener("click", e=>{ e.stopPropagation(); lbIdx++; showLb(); });
+document.getElementById("lbIn").addEventListener("click",  ()=>zoomAt(Z.s * 1.5));
+document.getElementById("lbOut").addEventListener("click", ()=>zoomAt(Z.s / 1.5));
+document.getElementById("lbFit").addEventListener("click", resetZoom);
+document.getElementById("lbOrig").addEventListener("click", ()=>window.open(lbImg.src, "_blank", "noopener"));
+
+// 滾輪縮放（以滑鼠位置為中心）
+lbStage.addEventListener("wheel", e=>{
+  e.preventDefault();
+  const [cx, cy] = stagePoint(e.clientX, e.clientY);
+  zoomAt(Z.s * (e.deltaY < 0 ? 1.2 : 1/1.2), cx, cy);
+}, { passive:false });
+
+// 雙擊：放大 2.5 倍 ↔ 還原
+lbStage.addEventListener("dblclick", e=>{
+  if(Z.s > 1.01) return resetZoom();
+  const [cx, cy] = stagePoint(e.clientX, e.clientY);
+  zoomAt(2.5, cx, cy);
+});
+
+// 拖曳 + 雙指縮放（Pointer Events，滑鼠與觸控通用）
+const ptrs = new Map();
+let drag = null, pinch = null, moved = false, lastTap = 0;
+lbStage.addEventListener("pointerdown", e=>{
+  lbStage.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  moved = false;
+  if(ptrs.size === 1){
+    drag = { x:e.clientX, y:e.clientY, ox:Z.x, oy:Z.y };
+  }else if(ptrs.size === 2){
+    const [a, b] = [...ptrs.values()];
+    const [cx, cy] = stagePoint((a.x+b.x)/2, (a.y+b.y)/2);
+    pinch = { d:Math.hypot(a.x-b.x, a.y-b.y), s:Z.s, cx, cy };
+    drag = null;
+    lbStage.classList.add("pinching");
+  }
+});
+lbStage.addEventListener("pointermove", e=>{
+  if(!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  if(pinch && ptrs.size === 2){
+    const [a, b] = [...ptrs.values()];
+    zoomAt(pinch.s * Math.hypot(a.x-b.x, a.y-b.y) / pinch.d, pinch.cx, pinch.cy);
+    moved = true;
+  }else if(drag){
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    if(Z.s > 1.01){
+      lbStage.classList.add("dragging");
+      Z.x = drag.ox + dx; Z.y = drag.oy + dy;
+      applyZoom();
+    }
+  }
+});
+function endPtr(e){
+  const start = drag;
+  ptrs.delete(e.pointerId);
+  lbStage.classList.remove("dragging");
+  if(ptrs.size < 2){ pinch = null; lbStage.classList.remove("pinching"); }
+  if(ptrs.size === 0){
+    // 未放大時左右滑動換張
+    if(start && Z.s <= 1.01 && moved){
+      const dx = e.clientX - start.x;
+      if(Math.abs(dx) > 60 && (IMAGES[lbNum]||[]).length > 1){ lbIdx += dx < 0 ? 1 : -1; showLb(); }
+    }
+    // 點擊圖片外的空白處關閉（未拖曳時）
+    if(!moved && e.type === "pointerup" && e.target === lbStage) closeLightbox();
+    // 手機雙點放大
+    if(!moved && e.pointerType === "touch" && e.target === lbImg){
+      const now = Date.now();
+      if(now - lastTap < 300){
+        if(Z.s > 1.01) resetZoom();
+        else { const [cx, cy] = stagePoint(e.clientX, e.clientY); zoomAt(2.5, cx, cy); }
+        lastTap = 0;
+      }else lastTap = now;
+    }
+    drag = null;
+  }else if(ptrs.size === 1){
+    const [p] = [...ptrs.values()];
+    drag = { x:p.x, y:p.y, ox:Z.x, oy:Z.y };
+  }
+}
+lbStage.addEventListener("pointerup", endPtr);
+lbStage.addEventListener("pointercancel", endPtr);
+window.addEventListener("resize", ()=>{ if(lightbox.classList.contains("open")) applyZoom(); });
+
+document.addEventListener("keydown", e=>{
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") closeLightbox();
+  if(e.key === "ArrowLeft"){ lbIdx--; showLb(); }
+  if(e.key === "ArrowRight"){ lbIdx++; showLb(); }
+  if(e.key === "+" || e.key === "="){ zoomAt(Z.s * 1.5); }
+  if(e.key === "-" || e.key === "_"){ zoomAt(Z.s / 1.5); }
+  if(e.key === "0"){ resetZoom(); }
+});
 
 searchInput.addEventListener("input", (e)=>{
   query = e.target.value;
@@ -419,6 +922,7 @@ searchInput.addEventListener("input", (e)=>{
 });
 
 render();
+loadImages();
 </script>
 </body>
 </html>
