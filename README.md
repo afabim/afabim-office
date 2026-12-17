@@ -28,7 +28,8 @@ revit使用
 
 - Pyrevit v5下載位置
 
-  [github.com/pyrev…](https://github.com/pyrevitlabs/pyRevit/releases?page=2#release-v5.1.0.25094+1017)
+  [ Pyrevit v5下載位置](https://github.com/pyrevitlabs/pyRevit/releases?page=2#release-v5.1.0.25094+1017)
+  [ Pyrevit v5下載位置](https://github.com/pyrevitlabs/pyRevit/releases?page=2#release-v5.1.0.25094+1017)
 ---
 ---
 # Afabim(總介紹)
