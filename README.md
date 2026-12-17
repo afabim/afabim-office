@@ -4,6 +4,9 @@
   
    [Afabim(試用到270530)(V261201).zip](https://drive.google.com/file/d/1Le89EbdjAG3vZ_uiVTACcMP1jrcg_qaV/view?usp=drive_link)
 ---
+-  afabim安裝教程影片：
+  
+   [afabim安裝教程影片.mp4](https://afabim.github.io/afabim-office/afabim安裝教程影片.mp4)
 - Afabim 官方信箱
   
     revit.afabim@gmail.com
