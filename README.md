@@ -28,7 +28,7 @@ revit使用
 
 - Pyrevit v5下載位置
 
-  [ Pyrevit v5下載位置](https://github.com/pyrevitlabs/pyRevit/releases?page=2#release-v5.1.0.25094%2B1017))
+  [ Pyrevit v5下載位置](https://github.com/pyrevitlabs/pyRevit/releases?page=2#release-v5.1.0.25094%2B1017)
 
 ---
 ---
