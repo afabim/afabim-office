@@ -29,7 +29,7 @@ revit使用
 - Pyrevit v5下載位置
 
   [ Pyrevit v5下載位置](https://github.com/pyrevitlabs/pyRevit/releases/tag/v5.1.0.25094+1017)
-  -  pyRevit安裝展示教程影片：
+-  pyRevit安裝展示教程影片：
   
    [pyRevit安裝展示.mp4](https://afabim.github.io/afabim-office/pyRevit安裝展示.mp4)
 
