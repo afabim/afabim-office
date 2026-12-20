@@ -45,6 +45,21 @@ revit使用
 
 ---
 ---
+## AutoCAD 轉 Revit 觀念系列
+
+### 觀念（一）｜從「畫線」變成「蓋房子」
+
+![AutoCAD 轉 Revit 觀念（一）配圖](images/autocad-to-revit-concept-1.jpg)
+
+模擬動畫：[AutoCAD轉Revit觀念一-從畫線到蓋房子.mp4](videos/AutoCAD轉Revit觀念一-從畫線到蓋房子.mp4)
+
+### 觀念（二）｜平面是切出來的，不是畫出來的
+
+![AutoCAD 轉 Revit 觀念（二）配圖](images/autocad-to-revit-concept-2.jpg)
+
+模擬動畫：[AutoCAD轉Revit觀念二-平面是切出來的.mp4](videos/AutoCAD轉Revit觀念二-平面是切出來的.mp4)
+
+---
 # Afabim(總介紹)
 
 **以 CAD 思維驅動的 Revit 高效自動化工具集**
