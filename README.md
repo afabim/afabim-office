@@ -1,5 +1,7 @@
 ## 新手安裝：照順序做就好
 
+![新手安裝四步驟](images/new-user-install-steps.jpg)
+
 想試 Afabim，卻卡在「pyRevit 怎麼裝」？照下面四步做就好：
 
 1. 下載 pyRevit v5：[pyRevit v5 下載位置](https://github.com/pyrevitlabs/pyRevit/releases/tag/v5.1.0.25094+1017)
