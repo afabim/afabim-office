@@ -61,6 +61,12 @@ revit使用
 
 模擬動畫：[AutoCAD轉Revit觀念二-平面是切出來的.mp4](videos/AutoCAD轉Revit觀念二-平面是切出來的.mp4)
 
+### 觀念（三）｜一棟房子一個檔，不是一疊 dwg
+
+![AutoCAD 轉 Revit 觀念（三）配圖](images/autocad-to-revit-concept-3.jpg)
+
+模擬動畫：[AutoCAD轉Revit觀念三-一棟房子一個檔.mp4](videos/AutoCAD轉Revit觀念三-一棟房子一個檔.mp4)
+
 ---
 # Afabim(總介紹)
 
