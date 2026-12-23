@@ -47,35 +47,6 @@ revit使用
 
 ---
 ---
-## AutoCAD 轉 Revit 觀念系列
-
-### 觀念（一）｜從「畫線」變成「蓋房子」
-
-![AutoCAD 轉 Revit 觀念（一）配圖](images/autocad-to-revit-concept-1.jpg)
-
-模擬動畫：[AutoCAD轉Revit觀念一-從畫線到蓋房子.mp4](https://github.com/afabim/afabim-office/raw/main/videos/AutoCAD%E8%BD%89Revit%E8%A7%80%E5%BF%B5%E4%B8%80-%E5%BE%9E%E7%95%AB%E7%B7%9A%E5%88%B0%E8%93%8B%E6%88%BF%E5%AD%90.mp4)
-
-### 觀念（二）｜平面是切出來的，不是畫出來的
-
-![AutoCAD 轉 Revit 觀念（二）配圖](images/autocad-to-revit-concept-2.jpg)
-
-模擬動畫：[AutoCAD轉Revit觀念二-平面是切出來的.mp4](videos/AutoCAD轉Revit觀念二-平面是切出來的.mp4)
-
-延伸旁白教學影片（約 4 分鐘，AutoCAD 圖層與 Revit VV、視圖範圍）：[AutoCAD轉Revit觀念二-延伸-顏色線型與VV旁白教學.mp4](videos/AutoCAD轉Revit觀念二-延伸-顏色線型與VV旁白教學.mp4)
-
-### 觀念（三）｜一棟房子一個檔，不是一疊 dwg
-
-![AutoCAD 轉 Revit 觀念（三）配圖](images/autocad-to-revit-concept-3.jpg)
-
-模擬動畫：[AutoCAD轉Revit觀念三-一棟房子一個檔.mp4](videos/AutoCAD轉Revit觀念三-一棟房子一個檔.mp4)
-
-### 觀念（四）｜線，不能再隨手畫
-
-![AutoCAD 轉 Revit 觀念（四）配圖](images/autocad-to-revit-concept-4.jpg)
-
-模擬動畫：[AutoCAD轉Revit觀念四-線不能再隨手畫.mp4](videos/AutoCAD轉Revit觀念四-線不能再隨手畫.mp4)
-
----
 # Afabim(總介紹)
 
 **以 CAD 思維驅動的 Revit 高效自動化工具集**
