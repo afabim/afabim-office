@@ -69,6 +69,12 @@ revit使用
 
 模擬動畫：[AutoCAD轉Revit觀念三-一棟房子一個檔.mp4](videos/AutoCAD轉Revit觀念三-一棟房子一個檔.mp4)
 
+### 觀念（四）｜線，不能再隨手畫
+
+![AutoCAD 轉 Revit 觀念（四）配圖](images/autocad-to-revit-concept-4.jpg)
+
+模擬動畫：[AutoCAD轉Revit觀念四-線不能再隨手畫.mp4](videos/AutoCAD轉Revit觀念四-線不能再隨手畫.mp4)
+
 ---
 # Afabim(總介紹)
 
