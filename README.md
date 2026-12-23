@@ -53,7 +53,7 @@ revit使用
 
 ![AutoCAD 轉 Revit 觀念（一）配圖](images/autocad-to-revit-concept-1.jpg)
 
-模擬動畫：[AutoCAD轉Revit觀念一-從畫線到蓋房子.mp4](videos/AutoCAD轉Revit觀念一-從畫線到蓋房子.mp4)
+模擬動畫：[AutoCAD轉Revit觀念一-從畫線到蓋房子.mp4](https://github.com/afabim/afabim-office/raw/main/videos/AutoCAD%E8%BD%89Revit%E8%A7%80%E5%BF%B5%E4%B8%80-%E5%BE%9E%E7%95%AB%E7%B7%9A%E5%88%B0%E8%93%8B%E6%88%BF%E5%AD%90.mp4)
 
 ### 觀念（二）｜平面是切出來的，不是畫出來的
 
